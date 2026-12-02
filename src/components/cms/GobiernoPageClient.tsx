@@ -184,7 +184,12 @@ function OrganigramaCard({ sec }: { sec: OrganigramaItem }) {
   const areasSec = getAreas(sec);
   return (
     <article className="organigrama-card">
-      <h3 className="organigrama-card-title">{sec.txt_nombre}</h3>
+      <div className="organigrama-card-header">
+        <h3 className="organigrama-card-title">{sec.txt_nombre}</h3>
+        {sec.txt_responsable && (
+          <p className="organigrama-card-responsable">{sec.txt_responsable}</p>
+        )}
+      </div>
       <div className="organigrama-card-body">
         {subsecretarias.map((sub, sj) => {
           const deptos = getDepartamentos(sub);
@@ -192,7 +197,12 @@ function OrganigramaCard({ sec }: { sec: OrganigramaItem }) {
           return (
             <details key={sj} className="organigrama-level organigrama-level-2">
               <summary className="organigrama-summary organigrama-summary-2">
-                <span className="organigrama-name">{sub.txt_nombre}</span>
+                <span className="organigrama-name">
+                  {sub.txt_nombre}
+                  {sub.txt_responsable && (
+                    <span className="organigrama-responsable">{sub.txt_responsable}</span>
+                  )}
+                </span>
               </summary>
               <div className="organigrama-children">
                 {areasSub.length > 0 && (

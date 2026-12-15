@@ -157,14 +157,27 @@
   border-radius: 0.75rem;
   overflow: hidden;
 }
+.gobierno-cms-root .organigrama-card-header {
+  background: color-mix(in srgb, var(--color-primario), transparent 96%);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primario), transparent 85%);
+}
 .gobierno-cms-root .organigrama-card-title {
   margin: 0;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.25rem 0;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-primario);
-  background: color-mix(in srgb, var(--color-primario), transparent 96%);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-primario), transparent 85%);
+}
+.gobierno-cms-root .organigrama-card-responsable {
+  margin: 0;
+  padding: 0.2rem 1.25rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-primario), #000 20%);
+  opacity: 0.75;
+}
+.gobierno-cms-root .organigrama-card-header:not(:has(.organigrama-card-responsable)) .organigrama-card-title {
+  padding-bottom: 1rem;
 }
 .gobierno-cms-root .organigrama-card-body {
   padding: 1rem 1.25rem;
@@ -180,9 +193,19 @@
   padding: 0.75rem 1rem;
   cursor: pointer;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   font-weight: 600;
+}
+.gobierno-cms-root .organigrama-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.gobierno-cms-root .organigrama-responsable {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
 }
 .gobierno-cms-root .organigrama-summary::-webkit-details-marker {
   display: none;
